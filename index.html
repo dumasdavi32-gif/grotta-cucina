@@ -5,60 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grotta Cucina</title>
 <style>
-body{margin:0;font-family:Georgia,serif;background:#171310;color:#f5ead9}
-header{position:sticky;top:0;background:#171310ee;padding:16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;letter-spacing:2px}
-nav button{background:none;border:1px solid #c9a227;color:#f5ead9;padding:8px 14px;border-radius:20px;margin-left:8px}
-.hero{padding:70px 20px;text-align:center;background:radial-gradient(circle at top,#4a3421,#171310)}
-h1{font-size:44px;margin:10px 0}
-.gold{color:#c9a227}
-.btn{display:inline-block;background:#c9a227;color:#171310;padding:14px 24px;border-radius:30px;text-decoration:none;font-weight:bold}
-section{padding:30px 20px;max-width:800px;margin:auto}
-.card{background:#241c15;border:1px solid #4a3421;border-radius:16px;padding:20px;margin:14px 0}
-.hidden{display:none}
-footer{text-align:center;padding:30px;opacity:.8}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#171310;color:#f5ead9;scroll-behavior:smooth}
+header{position:sticky;top:0;z-index:9;background:#171310f2;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;letter-spacing:2px}.gold{color:#c9a227}
+nav button{background:none;border:1px solid #c9a227;color:#f5ead9;padding:8px 13px;border-radius:20px}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:linear-gradient(#0009,#171310),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover}
+h1{font-size:46px;margin:12px 0}.btn{background:#c9a227;color:#171310;padding:15px 26px;border-radius:30px;text-decoration:none;font-weight:bold}
+section{padding:34px 20px;max-width:900px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#241c15;border:1px solid #4a3421;border-radius:18px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}.card div{padding:18px}
+.price{color:#c9a227;font-size:22px}.hidden{display:none}
+.reveal{animation:up .8s ease both}@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1}}
+footer{text-align:center;padding:34px;opacity:.85;line-height:1.7}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">GROTTA <span class="gold">CUCINA</span></div>
-<nav>
-<button onclick="show('inicio')">Início</button>
-<button onclick="show('cardapio')">Cardápio</button>
-</nav>
+<nav><button onclick="show('inicio')">Início</button> <button onclick="show('cardapio')">Cardápio</button></nav>
 </header>
 
 <div id="inicio">
-<div class="hero">
-<div class="gold">★ 4,4 · Cozinha italiana</div>
-<h1>Bem-vindo à<br>Grotta Cucina</h1>
-<p>Massas, risotos e clássicos italianos em um ambiente acolhedor.</p>
-<br>
+<div class="hero reveal">
+<div class="gold">★ 4,4 · Jardins, São Paulo</div>
+<h1>Uma gruta italiana<br>no coração dos Jardins</h1>
+<p>Inspirado nas Grutas de Castellana, com cozinha autoral do chef Daniel Ricciardi.</p><br>
 <a class="btn" href="https://wa.me/5511912002325?text=Olá! Quero fazer uma reserva na Grotta Cucina.">Reservar pelo WhatsApp</a>
 </div>
 <section>
-<div class="card"><h2>Sobre</h2><p>Uma experiência italiana feita com ingredientes selecionados e receitas clássicas.</p></div>
-<div class="card"><h2>Reservas</h2><p>Telefone e WhatsApp: (11) 91200-2325</p></div>
+<h2>Destaques da casa</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=900"><div><h3>Paesaggio</h3><p>Fusilli, pesto de manjericão com pistache e stracciatella.</p><p class="price">R$ 89</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"><div><h3>Giardino</h3><p>Burrata, pesto, compota de pomodori e pane della casa.</p><p class="price">R$ 81</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900"><div><h3>Al Capone</h3><p>Ribeye Black Angus ao poivre com risoto de trufa branca.</p><p class="price">R$ 167</p></div></div>
+</div>
 </section>
 </div>
 
 <div id="cardapio" class="hidden">
 <section>
 <h1>Cardápio</h1>
-<div class="card"><h2>Entradas</h2><p>Burrata, bruschettas e carpaccio.</p></div>
-<div class="card"><h2>Massas</h2><p>Spaghetti, fettuccine, gnocchi e lasanha.</p></div>
-<div class="card"><h2>Risotos</h2><p>Risoto de cogumelos, limão siciliano e frutos do mar.</p></div>
-<div class="card"><h2>Sobremesas</h2><p>Tiramisù, panna cotta e petit gâteau.</p></div>
-<p>Consulte preços e disponibilidade pelo WhatsApp.</p>
+<div class="grid">
+<div class="card"><div><h3>Giardino</h3><p>Burrata Grotta, pesto e pane della casa.</p><p class="price">R$ 81</p></div></div>
+<div class="card"><div><h3>Tartarella</h3><p>Burrata com tartare de mignon, para dois.</p><p class="price">R$ 91</p></div></div>
+<div class="card"><div><h3>Paesaggio</h3><p>Fusilli com pesto de pistache.</p><p class="price">R$ 89</p></div></div>
+<div class="card"><div><h3>Alfredino</h3><p>Fettuccine, parmigiano e manteiga de trufas.</p><p class="price">R$ 93</p></div></div>
+<div class="card"><div><h3>Al Capone</h3><p>Ribeye Black Angus e risoto trufado.</p><p class="price">R$ 167</p></div></div>
+<div class="card"><div><h3>Sinatra</h3><p>Coxa de pato confit e creme de abóbora defumada.</p><p class="price">R$ 173</p></div></div>
+<div class="card"><div><h3>Rossini</h3><p>Tagliatelle, vinho tinto, trufa negra e fraldinha.</p><p class="price">R$ 210</p></div></div>
+<div class="card"><div><h3>Brivida</h3><p>Éclair de maracujá e mousseline de castanhas.</p><p class="price">R$ 53</p></div></div>
+</div>
+<p>Preços divulgados publicamente, confirme no restaurante.</p>
 </section>
 </div>
 
-<footer>Grotta Cucina · (11) 91200-2325</footer>
+<footer>
+Grotta Cucina<br>
+Rua José Maria Lisboa, 257, Jardins, São Paulo<br>
+WhatsApp (11) 91200-2325<br>
+Ter a sáb 12h às 15h e 19h às 23h · Dom 12h às 16h30
+</footer>
 <script>
 function show(id){
-document.getElementById('inicio').classList.toggle('hidden',id!=='inicio');
-document.getElementById('cardapio').classList.toggle('hidden',id!=='cardapio');
-window.scrollTo(0,0);
+inicio.classList.toggle('hidden',id!=='inicio');
+cardapio.classList.toggle('hidden',id!=='cardapio');
+window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
 </body>
